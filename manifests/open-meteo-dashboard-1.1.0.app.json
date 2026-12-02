@@ -1,0 +1,113 @@
+{
+  "id": "open_meteo_dashboard",
+  "title": "Дашборд Open-Meteo",
+  "kind": "application",
+  "inputs": {
+    "latitude": {
+      "title": "Широта",
+      "schema": {
+        "type": "number",
+        "minimum": -90,
+        "maximum": 90
+      },
+      "default": 55.75
+    },
+    "longitude": {
+      "title": "Долгота",
+      "schema": {
+        "type": "number",
+        "minimum": -180,
+        "maximum": 180
+      },
+      "default": 37.62
+    }
+  },
+  "events": {},
+  "sources": {
+    "forecast": {
+      "adapter": "http",
+      "endpoint": "https://api.open-meteo.com/v1/forecast"
+    }
+  },
+  "actions": {
+    "forecast": {
+      "steps": [
+        {
+          "type": "load",
+          "source": "forecast",
+          "target": "forecast",
+          "params": {
+            "latitude": {
+              "$ref": "input.latitude"
+            },
+            "longitude": {
+              "$ref": "input.longitude"
+            },
+            "hourly": "temperature_2m",
+            "forecast_days": 2,
+            "timezone": "auto",
+            "current": "temperature_2m"
+          }
+        }
+      ]
+    }
+  },
+  "collections": {},
+  "widgets": {
+    "temperature": {
+      "type": "metric",
+      "title": "Сейчас",
+      "load": "forecast",
+      "value": {
+        "$ref": "data.forecast.current.temperature_2m"
+      },
+      "unit": {
+        "$ref": "data.forecast.current_units.temperature_2m"
+      }
+    },
+    "hourly": {
+      "type": "timeSeries",
+      "title": "Почасовой прогноз",
+      "load": "forecast",
+      "timeSeries": {
+        "times": {
+          "$ref": "data.forecast.hourly.time"
+        },
+        "values": {
+          "$ref": "data.forecast.hourly.temperature_2m"
+        },
+        "timezone": {
+          "$ref": "data.forecast.timezone"
+        },
+        "unit": {
+          "$ref": "data.forecast.hourly_units.temperature_2m"
+        }
+      }
+    }
+  },
+  "pages": {
+    "forecast": {
+      "title": "Прогноз",
+      "items": [
+        {
+          "id": "current",
+          "widget": "temperature"
+        },
+        {
+          "id": "forecastChart",
+          "widget": "hourly"
+        }
+      ]
+    },
+    "details": {
+      "title": "Подробный прогноз",
+      "items": [
+        {
+          "id": "detailedChart",
+          "widget": "hourly",
+          "variant": "withValues"
+        }
+      ]
+    }
+  }
+}
