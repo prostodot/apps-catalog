@@ -10,6 +10,8 @@
 
 «Поиск задач GitHub» загружает результаты поиска по публичным репозиториям через GitHub REST API без токена. По умолчанию показаны открытые задачи Open-Meteo. [Документация поиска GitHub](https://docs.github.com/en/rest/search/search#search-issues-and-pull-requests)
 
+В магазине Web, PWA и Tauri источник «Виджеты Prosto Apps» содержит «Отчёты магазина» на демонстрационных данных и «Дашборд Open-Meteo» с текущей температурой и почасовым графиком. [Каталог виджетов](web-widgets.json)
+
 ## Публикация приложений
 
 Здесь публикуются готовые версии манифестов для установки из магазина. Примеры для разработки и тестов хранятся в Prosto Apps Manifests. [Примеры манифестов](https://github.com/prostodot/apps-plugins/tree/main/examples)
@@ -20,6 +22,7 @@
 
 ```sh
 node ../apps-plugins/bin/prosto-manifest.mjs validate-catalog catalog.json
+node ../apps-plugins/bin/prosto-manifest.mjs validate-catalog web-widgets.json
 node --test
 ```
 
