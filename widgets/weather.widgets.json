@@ -1,0 +1,55 @@
+{
+  "definitions": [
+    {
+      "inputs": {
+        "latitude": { "title": "Широта", "schema": { "type": "number", "minimum": -90, "maximum": 90 }, "default": 55.75 },
+        "longitude": { "title": "Долгота", "schema": { "type": "number", "minimum": -180, "maximum": 180 }, "default": 37.62 }
+      },
+      "sources": {
+        "forecast": { "adapter": "http", "endpoint": "https://api.open-meteo.com/v1/forecast" }
+      },
+      "actions": {
+        "forecast": {
+          "steps": [
+            {
+              "type": "load",
+              "source": "forecast",
+              "target": "forecast",
+              "params": {
+                "latitude": { "$ref": "input.latitude" },
+                "longitude": { "$ref": "input.longitude" },
+                "hourly": "temperature_2m",
+                "forecast_days": 2,
+                "timezone": "auto",
+                "current": "temperature_2m"
+              }
+            }
+          ]
+        }
+      },
+      "widgets": {
+        "current": {
+          "type": "metric",
+          "title": "Температура сейчас",
+          "load": "forecast",
+          "value": { "$ref": "data.forecast.current.temperature_2m" },
+          "unit": { "$ref": "data.forecast.current_units.temperature_2m" }
+        },
+        "hourly": {
+          "type": "timeSeries",
+          "title": "Почасовой прогноз",
+          "load": "forecast",
+          "timeSeries": {
+            "times": { "$ref": "data.forecast.hourly.time" },
+            "values": { "$ref": "data.forecast.hourly.temperature_2m" },
+            "unit": { "$ref": "data.forecast.hourly_units.temperature_2m" }
+          }
+        }
+      }
+    }
+  ],
+  "widgets": [
+    { "title": "Температура сейчас", "source": { "type": "declaration", "definition": 0, "widget": "current" } },
+    { "title": "Почасовой прогноз", "source": { "type": "declaration", "definition": 0, "widget": "hourly" } }
+  ]
+}

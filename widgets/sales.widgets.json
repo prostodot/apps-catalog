@@ -1,0 +1,14 @@
+{
+  "definitions": [
+    {
+      "widgets": {
+        "revenue": { "type": "metric", "title": "Выручка", "value": 124500, "unit": "₽" },
+        "orders": { "type": "metric", "title": "Заказы", "value": 84 }
+      }
+    }
+  ],
+  "widgets": [
+    { "title": "Выручка", "source": { "type": "declaration", "definition": 0, "widget": "revenue" } },
+    { "title": "Заказы", "source": { "type": "declaration", "definition": 0, "widget": "orders" } }
+  ]
+}

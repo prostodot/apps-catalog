@@ -1,0 +1,41 @@
+{
+  "definitions": [
+    {
+      "widgets": {
+        "store": { "type": "collection", "title": "Магазин виджетов", "collection": "catalog" }
+      },
+      "sources": {
+        "catalog": { "adapter": "http", "endpoint": "https://prostodot.github.io/apps-catalog/widgets.json" }
+      },
+      "actions": {
+        "load": { "steps": [{ "type": "load", "source": "catalog", "target": "catalog" }] }
+      },
+      "collections": {
+        "catalog": {
+          "title": "Магазин виджетов",
+          "key": ["id"],
+          "onEnter": "load",
+          "value": { "$ref": "data.catalog" },
+          "fields": [
+            { "name": "title", "title": "Название", "type": "string" },
+            { "name": "description", "title": "Описание", "type": "string" },
+            {
+              "name": "importUrl",
+              "title": "Импорт",
+              "type": "string",
+              "href": { "$ref": "event.record.importUrl" },
+              "linkLabel": "Импортировать"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "title": "Магазин виджетов",
+      "source": { "type": "declaration", "definition": 0, "widget": "store" },
+      "size": { "w": 10, "h": 5 }
+    }
+  ]
+}

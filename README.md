@@ -1,37 +1,16 @@
 # Prosto Apps Catalog
 
-Официальный источник приложений для магазина Prosto Apps. В каталоге доступны локальные «Заметки», «Прогноз Open-Meteo», «Каталог покемонов», «JSONPlaceholder (демо)» и «Поиск задач GitHub». [Каталог JSON на GitHub Pages](https://prostodot.github.io/apps-catalog/catalog.json)
+Источник данных для импортируемого виджета магазина Prosto Apps. Магазин читает список из [widgets.json](https://prostodot.github.io/apps-catalog/widgets.json). Каждая запись открывает предпросмотр одной конфигурации виджетов. Сам магазин описан в [store.widgets.json](store.widgets.json).
 
-«Прогноз Open-Meteo» получает данные от Open-Meteo. [Некоммерческий API](https://open-meteo.com/en/terms) · [Лицензия данных прогноза CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+## Опубликовать виджеты
 
-«Каталог покемонов» читает список из PokéAPI порциями по 20 записей. [Документация PokéAPI](https://pokeapi.co/v2#resource-lists-pagination-group)
-
-«JSONPlaceholder (демо)» показывает тестовые публикации, комментарии, альбомы и задачи. API имитирует сохранение изменений. [Документация JSONPlaceholder](https://jsonplaceholder.typicode.com/guide/)
-
-«Поиск задач GitHub» загружает результаты поиска по публичным репозиториям через GitHub REST API без токена. По умолчанию показаны открытые задачи Open-Meteo. [Документация поиска GitHub](https://docs.github.com/en/rest/search/search#search-issues-and-pull-requests)
-
-В магазине Web, PWA и Tauri источник «Виджеты Prosto Apps» содержит «Отчёты магазина» на демонстрационных данных и «Дашборд Open-Meteo» с текущей температурой и почасовым графиком. [Каталог виджетов](web-widgets.json)
-
-## Публикация приложений
-
-Здесь публикуются готовые версии манифестов для установки из магазина. Примеры для разработки и тестов хранятся в Prosto Apps Manifests. [Примеры манифестов](https://github.com/prostodot/apps-plugins/tree/main/examples)
-
-В официальном источнике публикуйте каждую версию под отдельным именем файла и меняйте `version` и `manifest` в `catalog.json` вместе. Приложение скачивается по нажатию «Установить». Установленный экземпляр хранится на устройстве, а новая запись каталога с тем же идентификатором его не заменяет.
-
-Перед публикацией соберите CLI в соседнем репозитории Manifests командой `npm ci`. Из корня каталога выполните:
+Добавьте конфигурацию в `widgets/<id>.widgets.json` и её название и описание в `entries.json`. Проверьте конфигурацию командой `node ../apps-plugins/bin/prosto-manifest.mjs validate widgets/<id>.widgets.json` из корня каталога после сборки `apps-plugins`.
 
 ```sh
-node ../apps-plugins/bin/prosto-manifest.mjs validate-catalog catalog.json
-node ../apps-plugins/bin/prosto-manifest.mjs validate-catalog web-widgets.json
 node --test
+node scripts/build.mjs
 ```
 
-Проверка читает `catalog.schema.json` рядом с каталогом и проверяет каждый указанный манифест. Она сообщает о повторяющихся и несовпадающих ID, недоступных файлах и превышении размера 1 МиБ.
+Сборка создаёт `dist/widgets.json` со ссылками обмена и `dist/store.widgets.json` с конфигурацией магазина. GitHub Pages публикует эти файлы при обновлении `main`. Команда сборки печатает ссылку для импорта магазина. При изменении самого `store.widgets.json` обновите ссылку на странице Prosto Apps. При изменении списка записей магазин получает их при следующей загрузке коллекции.
 
-## Свой источник
-
-Разместите `catalog.json` и манифесты на любом публичном HTTPS-хостинге. Добавьте прямой адрес `catalog.json` в магазине Prosto Apps. Для Web, PWA и настольного клиента хостинг должен разрешать чтение JSON с адресов клиентов через CORS. Например, можно указать `Access-Control-Allow-Origin: *`. Клиент делает запросы без учётных данных и не следует перенаправлениям.
-
-Используйте [пример каталога](catalog.json) и [JSON Schema](catalog.schema.json). Поле `schemaVersion` равно `1`, а `apps` содержит до 500 записей с уникальными `id`. Поле `version` — версия опубликованного манифеста, отображаемая в магазине. `manifest` — относительный путь к JSON-файлу от каталога. Допустим префикс `./` и параметры запроса после имени файла. В сегментах пути разрешены латинские буквы, цифры, дефис, подчёркивание и точки внутри сегмента. Каталог и каждый манифест могут занимать до 1 МиБ. `id` в записи должен совпадать с `id` в манифесте приложения.
-
-Чтобы проверить свой источник, передайте путь к его `catalog.json` и укажите опубликованную схему через `--schema`.
+Виджеты погоды используют данные Open-Meteo. [Условия использования](https://open-meteo.com/en/terms)
