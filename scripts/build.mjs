@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
-const appsAddress = "https://prostodot.github.io/releases/apps-web/";
+const appsAddress = "https://prostodot.github.io/releases/space-web/";
 const output = process.argv[2] ?? "dist";
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
 

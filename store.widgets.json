@@ -5,7 +5,7 @@
         "store": { "type": "collection", "title": "Магазин виджетов", "collection": "catalog" }
       },
       "sources": {
-        "catalog": { "adapter": "http", "endpoint": "https://prostodot.github.io/apps-catalog/widgets.json" }
+        "catalog": { "adapter": "http", "endpoint": "https://prostodot.github.io/space-catalog/widgets.json" }
       },
       "actions": {
         "load": { "steps": [{ "type": "load", "source": "catalog", "target": "catalog" }] }

@@ -7,11 +7,11 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 
-const base = "https://prostodot.github.io/releases/apps-web/";
+const base = "https://prostodot.github.io/releases/space-web/";
 const json = async (path) => JSON.parse(await readFile(path, "utf8"));
 
 function configurationFromLink(address) {
-  assert.match(address, /^https:\/\/prostodot\.github\.io\/releases\/apps-web\/#share=[\w-]+$/);
+  assert.match(address, /^https:\/\/prostodot\.github\.io\/releases\/space-web\/#share=[\w-]+$/);
   const fragment = address.slice(`${base}#share=`.length);
   return JSON.parse(gunzipSync(Buffer.from(fragment, "base64url")).toString("utf8"));
 }
@@ -25,7 +25,7 @@ test("publishes a collection of share links and an importable store widget", asy
 
   const store = await json(join(output, "store.widgets.json"));
   assert.deepEqual(configurationFromLink(link), store);
-  assert.equal(store.definitions[0].sources.catalog.endpoint, "https://prostodot.github.io/apps-catalog/widgets.json");
+  assert.equal(store.definitions[0].sources.catalog.endpoint, "https://prostodot.github.io/space-catalog/widgets.json");
   assert.equal(store.widgets[0].title, "Магазин виджетов");
   assert.deepEqual(store.definitions[0].collections.catalog.fields.at(-1).href, { $ref: "event.record.importUrl" });
 
